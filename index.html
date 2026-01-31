@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Vote BD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+  <p class="credit">Made by Shohag</p>
+
+  <h1>🗳️ Public Opinion Vote</h1>
+
+  <p class="instruction">
+    ⚠️ শুধুমাত্র একবারই ভোট দেওয়া যাবে। আপনার ভোট কাউন্ট হচ্ছে।
+  </p>
+
+  <p class="subtitle">আপনার পছন্দের দল নির্বাচন করুন</p>
+
+  <!-- Party Vote -->
+  <div class="vote-section" id="partyVote">
+    <button class="vote-btn" onclick="selectParty('BNP')">বিএনপি</button>
+    <button class="vote-btn" onclick="selectParty('JAMAT')">বাংলাদেশ জামাতে ইসলাম</button>
+    <button class="vote-btn" onclick="selectParty('NCP')">জাতীয় নাগরিক পার্টি (NCP)</button>
+    <button class="vote-btn" onclick="selectParty('IAB')">ইসলামী আন্দোলন বাংলাদেশ</button>
+  </div>
+
+  <!-- Yes No -->
+  <div class="yesno-section" id="yesNo">
+    <button class="yes-btn" onclick="finalVote('yes')">হ্যাঁ</button>
+    <button class="no-btn" onclick="finalVote('no')">না</button>
+  </div>
+
+  <!-- Message -->
+  <div class="message" id="message" style="display:none;">
+    🎉 অভিনন্দন! আপনার মতামতের জন্য ধন্যবাদ
+  </div>
+
+  <p class="note">
+    ⚠️ এটি একটি ফান পাবলিক ভোট। এটি কোনো অফিসিয়াল নির্বাচন নয়।
+  </p>
+
+</div>
+
+<script>
+/* আগেই ভোট দেওয়া থাকলে */
+if (localStorage.getItem("voted") === "true") {
+  document.getElementById("partyVote").style.display = "none";
+  document.getElementById("yesNo").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+
+let selectedParty = null;
+
+function selectParty(party) {
+  if (localStorage.getItem("voted") === "true") return;
+  selectedParty = party;
+  alert("দল নির্বাচন করা হয়েছে");
+}
+
+function finalVote(type) {
+  if (!selectedParty) {
+    alert("আগে একটি দল নির্বাচন করুন");
+    return;
+  }
+
+  // Party count
+  let pc = localStorage.getItem(selectedParty) || 0;
+  localStorage.setItem(selectedParty, Number(pc) + 1);
+
+  // Yes / No count
+  let yn = localStorage.getItem(type) || 0;
+  localStorage.setItem(type, Number(yn) + 1);
+
+  // Lock vote
+  localStorage.setItem("voted", "true");
+
+  // UI
+  document.getElementById("partyVote").style.display = "none";
+  document.getElementById("yesNo").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
